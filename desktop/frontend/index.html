@@ -6,44 +6,33 @@
 <title>简记 · 桌面端视觉原型</title>
 <style>
 :root{
-  --bg:#eceef2; --surface:#ffffff; --surface2:#f5f5f7; --surface3:#ffffff;
-  --label:#1d1d1f; --label2:rgba(60,60,67,.60); --label3:rgba(60,60,67,.30);
-  --sep:rgba(60,60,67,.14); --income:#2f9e6b; --expense:#c1504a;
-  --accent:#4f5bd5; --accent-soft:rgba(79,91,213,.10);
-  --glass:rgba(255,255,255,.72); --glass-line:rgba(255,255,255,.55);
-  --shadow:0 24px 70px rgba(20,24,40,.22),0 4px 14px rgba(20,24,40,.08);
-  --win-bg:var(--surface);
+  --bg:#0b0716; --surface:#17122e; --surface2:#1e1638; --surface3:#241a44;
+  --label:#f2f0fa; --label2:rgba(169,163,196,.72); --label3:rgba(139,132,166,.48);
+  --sep:rgba(255,255,255,.08); --income:#39d0a5; --expense:#ff6b81;
+  --accent:#8b7be8; --accent-soft:rgba(139,123,232,.16);
+  --glass:rgba(20,16,40,.72); --glass-line:rgba(255,255,255,.10);
+  --shadow:0 24px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3);
+  --win-bg:linear-gradient(180deg,#05030a 0%,#0b0716 100%);
   --radius:14px; --sidebar:236px;
   --ease-spring:cubic-bezier(.22,1,.36,1);
   --title:34px; --t1:28px; --t2:22px; --t3:20px; --head:17px; --body:15px; --call:14px; --sub:13px; --foot:12px;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d0e12; --surface:#17181d; --surface2:#1c1d23; --surface3:#23242b;
-    --label:#f5f5f7; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.32);
-    --sep:rgba(255,255,255,.14); --income:#30d158; --expense:#ff6b65;
-    --accent:#7c86ff; --accent-soft:rgba(124,134,255,.16);
-    --glass:rgba(30,30,34,.72); --glass-line:rgba(255,255,255,.10);
-    --shadow:0 24px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3);
-    --win-bg:linear-gradient(180deg,#2E2745 0%,#202020 100%);
-  }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:radial-gradient(1200px 700px at 18% 10%,#dfe3ec 0%,transparent 60%),
-             radial-gradient(1000px 700px at 85% 90%,#e6e2ea 0%,transparent 55%),var(--bg);
+  background:radial-gradient(1200px 700px at 18% 10%,rgba(139,123,232,.18) 0%,transparent 60%),
+             radial-gradient(1000px 700px at 85% 90%,rgba(109,91,208,.14) 0%,transparent 55%),
+             linear-gradient(180deg,#05030a 0%,#0b0716 100%);
   color:var(--label);display:grid;place-items:center;overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
-@media (prefers-color-scheme: dark){body{background:radial-gradient(1200px 700px at 18% 10%,#1a1d27 0%,transparent 60%),radial-gradient(1000px 700px at 85% 90%,#201b26 0%,transparent 55%),var(--bg)}}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .desk{padding:26px;width:100%;height:100%;display:grid;place-items:center}
 .window{
   width:min(1180px,96vw);height:min(760px,92vh);background:var(--win-bg);
   border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;
-  border:1px solid rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.10);
 }
 .titlebar{height:44px;flex:0 0 44px;display:flex;align-items:center;gap:8px;padding:0 16px;
   background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
@@ -60,7 +49,7 @@ body{
   background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));
   backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
   border-right:1px solid var(--sep)}
-@media(prefers-color-scheme:dark){.sidebar{background:linear-gradient(180deg,rgba(46,39,69,.45),rgba(32,32,32,.35))}}
+.sidebar{background:linear-gradient(180deg,rgba(46,39,69,.45),rgba(32,32,32,.35));background:linear-gradient(180deg,rgba(42,33,69,.55),rgba(20,16,40,.35))}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 10px 22px}
 .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#5f6ae6,#3944b8);
   display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700;box-shadow:0 4px 10px rgba(60,70,190,.35)}
@@ -78,8 +67,7 @@ body{
 .sidebar-foot{margin-top:auto;font-size:11px;color:var(--label3);padding:12px 12px 2px;line-height:1.6}
 /* ---------- main ---------- */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--surface2)}
-/* 深色档主区透明以露出窗口紫黑渐变；必须放在基础 .main 之后（同特异性后加载者胜） */
-@media(prefers-color-scheme:dark){.main{background:transparent}}
+.main{background:transparent}
 .toolbar{height:56px;flex:0 0 56px;display:flex;align-items:center;gap:12px;padding:0 22px;
   background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
   border-bottom:1px solid var(--sep);border-top:1px solid var(--glass-line);position:relative;z-index:4}
@@ -184,7 +172,7 @@ body{
 .setrow .si{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:15px;flex:0 0 30px}
 .setrow .st{flex:1}.setrow .st b{font-size:var(--body);font-weight:500;display:block}.setrow .st span{font-size:var(--foot);color:var(--label3)}
 .toggle{width:44px;height:26px;border-radius:13px;background:rgba(120,120,140,.28);position:relative;cursor:pointer;transition:background .2s;flex:0 0 44px}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease-spring)}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease-spring)}
 .toggle.on{background:var(--accent)}.toggle.on::after{transform:translateX(18px)}
 /* ---------- add sheet modal ---------- */
 .backdrop{position:fixed;inset:0;background:rgba(20,22,32,.28);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -255,31 +243,6 @@ body{
 .cat-colors i.on{border-color:var(--label)}
 .btn-del-op{flex:0 0 88px;border:1px solid var(--sep);background:var(--surface);color:var(--expense)}
 .sheet-cancel{display:block;width:100%;height:32px;margin-top:8px;border:0;background:transparent;color:var(--label2);font-family:inherit;font-size:var(--sub);cursor:pointer}
-/* ---------- 手动外观：根节点 class 覆盖系统 media query（跟随系统时两个 class 都不加） ---------- */
-html.theme-light{
-  --bg:#eceef2; --surface:#ffffff; --surface2:#f5f5f7; --surface3:#ffffff;
-  --label:#1d1d1f; --label2:rgba(60,60,67,.60); --label3:rgba(60,60,67,.30);
-  --sep:rgba(60,60,67,.14); --income:#2f9e6b; --expense:#c1504a;
-  --accent:#4f5bd5; --accent-soft:rgba(79,91,213,.10);
-  --glass:rgba(255,255,255,.72); --glass-line:rgba(255,255,255,.55);
-  --shadow:0 24px 70px rgba(20,24,40,.22),0 4px 14px rgba(20,24,40,.08);
-  --win-bg:var(--surface);
-}
-html.theme-dark{
-  --bg:#0d0e12; --surface:#17181d; --surface2:#1c1d23; --surface3:#23242b;
-  --label:#f5f5f7; --label2:rgba(235,235,245,.62); --label3:rgba(235,235,245,.32);
-  --sep:rgba(255,255,255,.14); --income:#30d158; --expense:#ff6b65;
-  --accent:#7c86ff; --accent-soft:rgba(124,134,255,.16);
-  --glass:rgba(30,30,34,.72); --glass-line:rgba(255,255,255,.10);
-  --shadow:0 24px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.3);
-  --win-bg:linear-gradient(180deg,#2E2745 0%,#202020 100%);
-}
-html.theme-light body{background:radial-gradient(1200px 700px at 18% 10%,#dfe3ec 0%,transparent 60%),radial-gradient(1000px 700px at 85% 90%,#e6e2ea 0%,transparent 55%),var(--bg)}
-html.theme-dark body{background:radial-gradient(1200px 700px at 18% 10%,#1a1d27 0%,transparent 60%),radial-gradient(1000px 700px at 85% 90%,#201b26 0%,transparent 55%),var(--bg)}
-html.theme-light .sidebar{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28))}
-html.theme-dark .sidebar{background:linear-gradient(180deg,rgba(46,39,69,.45),rgba(32,32,32,.35))}
-html.theme-light .main{background:var(--surface2)}
-html.theme-dark .main{background:transparent}
 /* 小票缩略图可点击查看 */
 .tx .thumb{border:1px solid var(--sep);cursor:zoom-in;font-family:inherit;padding:0}
 .tx .thumb:hover{color:var(--accent);border-color:var(--accent)}
@@ -401,7 +364,7 @@ html.theme-dark .main{background:transparent}
         <section class="view" id="v-settings">
           <div class="page-head"><div><h1>设置</h1><p>偏好与数据管理</p></div></div>
           <div class="settings">
-            <div class="setrow"><div class="si">◐</div><div class="st"><b>外观</b><span id="theme-desc">深浅色跟随系统</span></div><span class="link" id="theme-mode">跟随系统 ›</span></div>
+            <div class="setrow"><div class="si">◐</div><div class="st"><b>外观</b><span id="theme-desc">暗紫主题已固定</span></div><span class="link" id="theme-mode">深色（固定）</span></div>
             <div class="setrow" id="row-remind"><div class="si">◔</div><div class="st"><b>每日记账提醒</b><span id="remind-desc">应用运行时每天 21:00 提醒</span></div><input type="time" id="remind-time" class="time-in" value="21:00" aria-label="提醒时间"><div class="toggle on" id="remind-toggle"></div></div>
             <div class="setrow"><div class="si">▦</div><div class="st"><b>月度账单提醒</b><span>暂未开放（需周期收支能力）</span></div><span class="link" style="color:var(--label3);cursor:default">未开放</span></div>
             <div class="setrow"><div class="si">↻</div><div class="st"><b>自动云同步</b><span>暂未开放（需云开发环境）</span></div><span class="link" style="color:var(--label3);cursor:default">未开放</span></div>

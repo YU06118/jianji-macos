@@ -885,27 +885,17 @@
     })
   }
 
-  // ---------- 外观（跟随系统 / 浅色 / 深色；手动档持久化）----------
+  // ---------- 外观（暗紫主题固定）----------
   async function initAppearance() {
-    const LABEL = { system: '跟随系统', light: '浅色', dark: '深色' }
-    const ORDER = ['system', 'light', 'dark']
     const el = document.getElementById('theme-mode'), desc = document.getElementById('theme-desc')
-    const saved = await getSet('theme_mode')
-    let cur = ORDER.indexOf(saved) >= 0 ? saved : 'system'
     const apply = () => {
       const root = document.documentElement
-      root.classList.toggle('theme-dark', cur === 'dark')
-      root.classList.toggle('theme-light', cur === 'light')
-      if (el) el.textContent = LABEL[cur] + ' ›'
-      if (desc) desc.textContent = cur === 'system' ? '深浅色跟随系统' : '已固定为' + LABEL[cur]
+      root.classList.add('theme-dark')
+      if (el) el.textContent = '深色（固定）'
+      if (desc) desc.textContent = '暗紫主题已固定'
     }
     apply()
-    if (el) el.onclick = () => {
-      cur = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]
-      apply()
-      setSet('theme_mode', cur).catch(() => {})
-      toast('外观：' + LABEL[cur])
-    }
+    if (el) el.onclick = () => { toast('外观已固定为深色') }
   }
 
   // ---------- 月份切换（概览三卡 / 环形图 / 趋势终点）----------
